@@ -1,5 +1,31 @@
 # Software_System_6th
 
+A simple Body Mass Index (BMI) calculator in Python. Categories follow the WHO classification for adults.
+
+## Usage
+
+```bash
+PYTHONPATH=src python -m bmi.calculator 70 1.75   # weight (kg) and height (m)
+# BMI: 22.9 (Normal weight)
+```
+
+## Development
+
+```bash
+pip install pytest pytest-cov ruff==0.4.4 pdoc
+pytest tests/ -v --cov=src
+ruff check . && ruff format --check .
+PYTHONPATH=src pdoc --output-directory docs bmi
+```
+
+## CI
+
+| Workflow | File | Content |
+|---|---|---|
+| Run Tests | `.github/workflows/pytest.yml` | pytest with coverage (Python 3.8–3.11) |
+| Linter check | `.github/workflows/linter.yml` | Ruff lint and format check |
+| API documents | `.github/workflows/api-docs.yml` | Generate API docs from docstrings with pdoc (not covered in class) |
+
 ## Assignment: Mini Report-6 (Automating Testing Process)
 
 ### Task
